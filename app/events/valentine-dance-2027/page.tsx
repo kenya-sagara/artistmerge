@@ -87,6 +87,19 @@ const NOTES = [
   "会場に更衣室はありません。ダンスシューズ等は各自でご用意ください。",
 ];
 
+// 主催表記（3社連名の案）
+const ORGANIZERS = [
+  { name: "株式会社アーティストマージ", role: "企画・運営" },
+  { name: "株式会社クリエイト・ダイニング", role: "会場・お料理" },
+  { name: "加藤 義人", role: "プロダンサー出演" },
+];
+const CREDIT: { committee: string; short: string } = {
+  committee: process.env.CREDIT_VARIANT === "A" ? "東京 Swing Party 実行委員会" : "",
+  short: process.env.CREDIT_VARIANT === "A"
+    ? "主催：東京 Swing Party 実行委員会（運営：株式会社アーティストマージ）"
+    : "主催：アーティストマージ・クリエイト・ダイニング・加藤義人（運営：株式会社アーティストマージ）",
+};
+
 const yen = (n: number) => n.toLocaleString("ja-JP");
 
 // 10/11 告知用フライヤー（店舗制作）のトーンに合わせた配色
@@ -470,7 +483,7 @@ export default function ValentineDance2027Page() {
             特定商取引法に基づく表記 →
           </Link>
           <p className="text-[12px] opacity-70">
-            運営：株式会社アーティストマージ　／　会場：San Antonio TEX-MEX 東京ミッドタウン日比谷（株式会社クリエイト・ダイニング）
+            {CREDIT.short}　／　会場：San Antonio TEX-MEX 東京ミッドタウン日比谷（株式会社クリエイト・ダイニング）
           </p>
         </div>
       </section>
@@ -479,11 +492,25 @@ export default function ValentineDance2027Page() {
         <div className="mx-auto max-w-[1200px] px-5 md:px-10 py-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-bold tracking-[0.25em] opacity-60">ORGANIZED BY</p>
-            <Link href="/" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-xl font-bold">
-              <span className="block h-2 w-2 rounded-full" style={{ backgroundColor: C.yellow }} />
-              ArtistMerge
-            </Link>
-            <p className="mt-2 text-[13px] opacity-80">運営：株式会社アーティストマージ</p>
+            {CREDIT.committee ? (
+              <>
+                <p className="mt-3 text-xl font-bold">主催：{CREDIT.committee}</p>
+                <p className="mt-2 text-[13px] opacity-80">構成：{ORGANIZERS.map((o) => o.name).join("／")}</p>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 text-[13px] font-bold opacity-80">主催</p>
+                <ul className="mt-1 flex flex-col gap-1">
+                  {ORGANIZERS.map((o) => (
+                    <li key={o.name} className="flex items-center gap-2 text-lg md:text-xl font-bold">
+                      <span className="block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: C.yellow }} />
+                      {o.name}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="mt-3 text-[13px] opacity-80">企画・運営・ご予約窓口：株式会社アーティストマージ</p>
           </div>
           <div className="flex flex-col gap-2 text-[13px] md:items-end">
             <Link href="/" target="_blank" rel="noopener noreferrer" className="font-bold hover:opacity-80" style={{ color: C.yellow }}>
