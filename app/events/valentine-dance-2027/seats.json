@@ -1,10 +1,10 @@
 {
   "_comment": "GitHub Actions（valentine-seats.yml）が Stripe の売れ行きから自動で書き換える。手で編集しない。",
-  "updatedAt": "2026-11-30T10:52:27.314Z",
+  "updatedAt": "2026-12-04T15:21:42.060Z",
   "plans": {
     "seated": {
-      "sold": 6,
-      "remaining": 18,
+      "sold": 9,
+      "remaining": 15,
       "closed": false
     },
     "general": {
