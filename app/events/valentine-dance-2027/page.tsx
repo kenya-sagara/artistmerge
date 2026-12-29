@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 
 const SHARE_TITLE = "東京 Swing Party 2027.2.14（日）｜生バンドとプロダンサーと踊る社交ダンスパーティー";
 const SHARE_DESC =
-  "バレンタインの日比谷で、7人編成のジャズバンドの生演奏とプロダンサーと踊る社交ダンスパーティー。東京ミッドタウン日比谷 B1F・San Antonio TEX-MEX、16:00開場。お食事・フリードリンク付き、定員60名。";
+  "バレンタインの日比谷で、8人編成のジャズバンドの生演奏とプロダンサーと踊る社交ダンスパーティー。東京ミッドタウン日比谷 B1F・San Antonio TEX-MEX、16:00開場。お食事・フリードリンク付き、定員60名。";
 const SHARE_IMAGE = { url: asset("/images/valentine-dance-2027/og.jpg"), width: 1200, height: 630, alt: "東京 Swing Party 2027.2.14" };
 
 export const metadata: Metadata = {
@@ -111,7 +111,7 @@ const DANCERS = [
 ];
 
 const HIGHLIGHTS = [
-  { title: "豪華生ジャズバンドの演奏で！", body: "MUSIC DAY の専属バンドから選抜した7人編成の生演奏。ライブならではのサウンドで踊れます。" },
+  { title: "豪華生ジャズバンドの演奏で！", body: "MUSIC DAY の専属バンドから選抜した8人編成の生演奏。ライブならではのサウンドで踊れます。" },
   { title: "プロダンサーと踊れる！", body: "ダンスタイムでは、プロダンサーがゲストのお相手をします。" },
   { title: "美味しいお食事＆フリードリンク付き！", body: "San Antonio TEX-MEX のお料理と、アルコール・ソフトドリンクの飲み放題。" },
   { title: "迫力のプロショータイム！", body: "締めくくりは、プロダンサーによる華麗なパフォーマンスショー。" },
@@ -279,7 +279,7 @@ export default function ValentineDance2027Page() {
                 <br />
                 Jazz Orchestra
               </h3>
-              <p className="mt-1 text-[13px] font-bold opacity-70">選抜メンバーによるダンスバンド（7名）</p>
+              <p className="mt-1 text-[13px] font-bold opacity-70">選抜メンバーによるダンスバンド（8名）</p>
               <p className="mt-4 text-[14px] md:text-[15px] leading-relaxed">
                 2023年から HIBIYA FOOD HALL で続く音楽プログラム「MUSIC DAY」の専属フラッグシップバンド。毎月のレジデンシー出演で日比谷の週末を盛り上げてきたメンバーが、ドラム・ベース・ピアノ・ホーンにパーカッションを加えた編成で、スウィングからラテンまで踊れるナンバーを生演奏します。
               </p>
